@@ -34,8 +34,7 @@ Check: `brew bundle check --file=~/.dotfiles/Brewfile`
 - Computer use: agent-desktop, which reads and operates apps through the
   accessibility tree.
   - Install: `pnpm add -g agent-desktop --allow-build=agent-desktop` (the build
-    step links the native binary), then `npx skills add
-    https://github.com/vercel-labs/agent-desktop --skill agent-desktop -g -a claude-code -y`.
+    step links the native binary). Its skill comes from `bin/skills` in step 4.
   - Permissions (mine to grant): Accessibility, which macOS 27 calls Device
     Control and Data Access, and Screen Recording, both for Rex Beta.
     `agent-desktop permissions --guide` opens the panes. Terminals run under
@@ -46,10 +45,8 @@ Check: `brew bundle check --file=~/.dotfiles/Brewfile`
     Enable it from `/mcp` per project.
 - Web automation: agent-browser, which drives its own Chrome for Testing, so
   agents can test pages without touching Helium. Install it globally with
-  pnpm, run `agent-browser install` to fetch the browser, then add its skill
-  from `vercel-labs/agent-browser` the same way as the skills below.
-- Skills from Matt Pocock: `DO_NOT_TRACK=1 npx skills add mattpocock/skills
-  --skill writing-for-agents --skill retro --skill handoff -g -a claude-code -y`.
+  pnpm and run `agent-browser install` to fetch the browser. Its skill comes
+  from `bin/skills` in step 4.
 - Proton Pass CLI (`pass-cli`, beta, paid plan): installed by the Brewfile
   from Proton's tap.
 Check: `claude --version`, `rex version`, `rex skill status`, `pass-cli --version`, `agent-browser --version`,
@@ -64,7 +61,6 @@ before replacing a real file.
 | agents/AGENTS.md                  | ~/.claude/CLAUDE.md                                                 |
 | agents/AGENTS.md                  | ~/.agents/AGENTS.md                                                 |
 | claude/statusline.sh              | ~/.claude/statusline.sh                                             |
-| claude/skills/remote-sessions/    | ~/.claude/skills/remote-sessions                                    |
 | git/gitconfig, git/gitignore      | ~/.gitconfig, ~/.gitignore                                          |
 | zsh/                              | ~/.config/zsh                                                       |
 | zsh/zprofile, zsh/zshrc           | ~/.zprofile, ~/.zshrc                                               |
@@ -78,8 +74,13 @@ deleted from the repo file since the last run are deleted live too); `--dry`
 previews. Edit the repo file, then re-run it. Settings for one machine only go
 in an untracked `~/.claude/settings.machine.json`, which the script merges last.
 
-Check: every target above resolves into ~/.dotfiles (`ls -l`), and
-`bin/claude-settings --dry` prints "Already up to date".
+Skills: run `~/.dotfiles/bin/skills` (`--dry` previews). My own skills live in
+`skills/`, third-party ones in `skills.txt`. Fix anything it lists as
+UNMANAGED: add it to the repo, or remove it.
+
+Check: every target above resolves into ~/.dotfiles (`ls -l`),
+`bin/claude-settings --dry` prints "Already up to date", and `bin/skills --dry`
+prints nothing.
 
 ## 5. Accounts (mine to do; guide me through each)
 - `gh auth login` (web flow), then `gh auth setup-git`

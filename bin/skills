@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# Make ~/.claude/skills match this repo: link every folder in skills/, install
+# the third-party skills listed in skills.txt, and list anything else found
+# there. It never deletes. Run with --dry to preview.
+set -euo pipefail
+
+repo="$(cd "$(dirname "$0")/.." && pwd)"
+dst="${CLAUDE_SKILLS:-$HOME/.claude/skills}"
+dry=0; [ "${1:-}" = "--dry" ] && dry=1
+run() { echo "+ $*"; [ "$dry" = 1 ] || "$@"; }
+
+mkdir -p "$dst"
+managed=" rex synced "  # Rex and Claude Code manage these themselves
+
+# 1. Own skills: one link per folder in skills/.
+for src in "$repo"/skills/*/; do
+  src="${src%/}"; name="$(basename "$src")"; managed+="$name "
+  target="$(readlink "$dst/$name" 2>/dev/null || true)"
+  [ "$target" = "$src" ] && continue
+  if [[ $target == "$repo"/* ]]; then
+    run rm "$dst/$name"  # an old link into the repo, such as after a move
+  elif [ -e "$dst/$name" ] || [ -L "$dst/$name" ]; then
+    echo "SKIP $name: $dst/$name is not a link to the repo"; continue
+  fi
+  run ln -s "$src" "$dst/$name"
+done
+
+# 2. Third-party skills, one "<GitHub repo> <skill>" per line.
+while read -r source name; do
+  case "${source:-}" in ''|\#*) continue ;; esac
+  managed+="$name "
+  [ -e "$dst/$name" ] && continue
+  run env DO_NOT_TRACK=1 npx -y skills add "$source" --skill "$name" -g -a claude-code -y
+done < "$repo/skills.txt"
+
+# 3. Report the rest: drift to adopt into the repo or remove.
+for d in "$dst"/*; do
+  name="$(basename "$d")"
+  case "$managed" in *" $name "*) ;; *) echo "UNMANAGED $name" ;; esac
+done

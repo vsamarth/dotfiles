@@ -1,0 +1,4 @@
+# Third-party skills: <GitHub repo> <skill>. bin/skills installs them.
+vercel-labs/agent-browser agent-browser
+vercel-labs/agent-desktop agent-desktop
+janestreet/agent_skills socratic-tutor
