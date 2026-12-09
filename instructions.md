@@ -75,7 +75,8 @@ Claude settings are not linked: Claude Code and Rex write into
 `~/.dotfiles/bin/claude-settings` instead. It merges `claude/settings.json` into
 the live file (repo keys win, other keys such as Rex's hook are kept, and keys
 deleted from the repo file since the last run are deleted live too); `--dry`
-previews. Edit the repo file, then re-run it.
+previews. Edit the repo file, then re-run it. Settings for one machine only go
+in an untracked `~/.claude/settings.machine.json`, which the script merges last.
 
 Check: every target above resolves into ~/.dotfiles (`ls -l`), and
 `bin/claude-settings --dry` prints "Already up to date".

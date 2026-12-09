@@ -3,10 +3,13 @@
 # Claude Code or Rex write there (hooks, per-model tweaks). Repo keys win; keys that
 # exist only in the live file are kept, unless an earlier run applied them from the
 # repo and the repo has since dropped them. Run with --dry to preview.
+# An untracked ~/.claude/settings.machine.json, if present, is merged last, so one
+# machine can keep its own settings (arrays in it replace the repo's arrays).
 set -euo pipefail
 
 src="$(cd "$(dirname "$0")/.." && pwd)/claude/settings.json"
 dst="${CLAUDE_SETTINGS:-$HOME/.claude/settings.json}"
+machine="${CLAUDE_SETTINGS_MACHINE:-$HOME/.claude/settings.machine.json}"
 # The repo file as of the last apply, so keys deleted from the repo get deleted live.
 applied="${CLAUDE_SETTINGS_APPLIED:-$HOME/.local/state/claude-settings/applied.json}"
 dry=0; [ "${1:-}" = "--dry" ] && dry=1
@@ -15,17 +18,18 @@ command -v jq >/dev/null || { echo "jq is required (brew install jq)" >&2; exit 
 mkdir -p "$(dirname "$dst")"
 [ -e "$dst" ] || echo '{}' > "$dst"
 base="$(cat "$applied" 2>/dev/null || echo "{}")"
+own="$(cat "$machine" 2>/dev/null || echo "{}")"
 
 record() { mkdir -p "$(dirname "$applied")" && cp "$src" "$applied"; }
 
 tmp="$(mktemp)"
-jq -S -s --argjson applied "$base" '
+jq -S -s --argjson applied "$base" --argjson machine "$own" '
   .[0] as $live | .[1] as $src
   # Only whole settings, never a section like `hooks`: Rex keeps its own hook there.
   | [ $applied | paths | select(all(.[]; type == "string"))
       | select(. as $p | ($applied | getpath($p) | type) != "object")
       | select(. as $p | ($src | try getpath($p) catch null) == null) ] as $dropped
-  | ($live | delpaths($dropped)) * $src
+  | ($live | delpaths($dropped)) * $src * $machine
 ' "$dst" "$src" > "$tmp"
 
 if diff <(jq -S . "$dst") "$tmp" >/dev/null; then
