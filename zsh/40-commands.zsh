@@ -10,3 +10,13 @@ alias gs='git status -sb'
 alias gd='git diff'
 alias gl='git slog'
 alias reload='source ~/.zshrc'
+alias lt='eza --tree --git-ignore --icons --level=2'
+
+# yazi: browse files; `y` returns you to the folder you were in when you quit
+function y() {
+	local tmp="$(mktemp -t "yazi-cwd.XXXXXX")" cwd
+	yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ -n "$cwd" ] && [ "$cwd" != "$PWD" ] && builtin cd -- "$cwd"
+	rm -f -- "$tmp"
+}

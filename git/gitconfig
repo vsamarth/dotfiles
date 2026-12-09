@@ -27,6 +27,7 @@
 [core]
 	excludesfile = ~/.gitignore
 	editor = nano
+	pager = delta
 
 [merge]
 	conflictstyle = diff3
@@ -54,3 +55,8 @@
 [credential "https://gist.github.com"]
 	helper = 
 	helper = !/opt/homebrew/bin/gh auth git-credential
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+	line-numbers = true

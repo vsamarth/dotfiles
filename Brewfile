@@ -7,6 +7,10 @@ brew "fd"
 brew "node"      # default stack: TypeScript with pnpm and node
 brew "pnpm"
 brew "dockutil"  # macos/dock.sh sets the Dock apps
+brew "git-delta" # git pager (git/gitconfig)
+brew "yazi"      # `y` in zsh/40-commands.zsh
+brew "lazygit"
+brew "uv"
 
 # Shell
 brew "starship"
