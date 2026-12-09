@@ -5,7 +5,7 @@ description: "How a feature goes from idea to merge: research, design, grilling,
 
 # Feature
 
-A feature has two gates, and both belong to the user: they approve the **spec**, and they say **merge**. Between the gates you work alone. You stay the user's contact from start to end.
+A feature has two points where the user decides: they approve the **spec**, and they say **merge**. Between them you work alone. You stay the user's contact from start to end.
 
 ## 1. Spec, with the user
 

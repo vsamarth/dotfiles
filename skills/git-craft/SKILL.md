@@ -13,9 +13,9 @@ Open a worktree for the task with the EnterWorktree tool, named after the change
 
 ## Commits
 
-- One logical change per commit, and each commit passes the gate on its own. A rename, a refactor and a change in behaviour are separate commits; a change and its tests are one.
+- One logical change per commit, and each commit passes the repo's checks on its own: the build, tests, linters and type-check that its CI or README runs. A rename, a refactor and a change in behaviour are separate commits; a change and its tests are one.
 - To split one file across commits, use no patch files: commit everything as a safety commit S, run `git reset <base>`, then build each commit (Edit, or `git checkout S -- <path>`) and commit it. Finish with `git checkout S -- .` for the rest. `git diff S` must be empty.
-- Check every commit: with nothing left in `git status`, check out each commit of `git rev-list --reverse <base>..HEAD` in turn and run the gate on it, then switch back to the branch.
+- Check every commit: with nothing left in `git status`, check out each commit of `git rev-list --reverse <base>..HEAD` in turn and run the repo's checks on it, then switch back to the branch.
 - Subject: lowercase, the effect, about 50 characters: `auth: reject sign-in for unverified emails`. Add a body only when there is a why to give: the problem, the alternative you rejected, and only the checks that actually ran.
 
 ## Pull requests
