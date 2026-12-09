@@ -3,6 +3,7 @@
   "model": "opus",
   "effortLevel": "high",
   "autoCompactWindow": 400000,
+  "autoMemoryEnabled": true,
   "tui": "fullscreen",
   "theme": "dark",
   "preferredNotifChannel": "auto",
