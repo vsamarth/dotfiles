@@ -58,8 +58,6 @@ before replacing a real file.
 
 | Source (in ~/.dotfiles)           | Target                                                              |
 | --------------------------------- | ------------------------------------------------------------------- |
-| agents/AGENTS.md                  | ~/.claude/CLAUDE.md                                                 |
-| agents/AGENTS.md                  | ~/.agents/AGENTS.md                                                 |
 | claude/statusline.sh              | ~/.claude/statusline.sh                                             |
 | git/gitconfig, git/gitignore      | ~/.gitconfig, ~/.gitignore                                          |
 | zsh/                              | ~/.config/zsh                                                       |
